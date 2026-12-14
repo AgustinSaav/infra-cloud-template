@@ -12,7 +12,7 @@ MODEL_DIR = Path(__file__).resolve().parents[1]
 def trained_model(tmp_path_factory, monkeypatch_session=None):
     # Train into a throwaway dir so we never touch a committed model file.
     tmp_dir = tmp_path_factory.mktemp("model")
-    model_path = tmp_dir / "model.joblib"
+    model_path = tmp_dir / "model-v0.1.0.joblib"
     subprocess.run(
         [sys.executable, str(MODEL_DIR / "train.py")],
         cwd=tmp_dir,
